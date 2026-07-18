@@ -1,0 +1,2 @@
+add_subdirectory(tengine)
+add_subdirectory(tgame)

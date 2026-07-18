@@ -1,0 +1,178 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 19,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base-mingw",
+      "hidden": true,
+      "generator": "MinGW Makefiles",
+      "cacheVariables": {
+        "CMAKE_EXE_LINKER_FLAGS": "-static-libgcc -static-libstdc++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "base-clang-mingw",
+      "hidden": true,
+      "generator": "MinGW Makefiles",
+      "cacheVariables": {
+        "CMAKE_EXE_LINKER_FLAGS": "-static-libgcc -static-libstdc++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "mingw-x86-debug",
+      "displayName": "MinGW x86 Debug",
+      "description": "Debug build using MinGW 32-bit",
+      "inherits": "base-mingw",
+      "binaryDir": "${sourceDir}/build/mingw-x86/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_FLAGS": "-m32",
+        "CMAKE_CXX_FLAGS": "-m32"
+      }
+    },
+    {
+      "name": "mingw-x86-release",
+      "displayName": "MinGW x86 Release",
+      "description": "Release build using MinGW 32-bit",
+      "inherits": "base-mingw",
+      "binaryDir": "${sourceDir}/build/mingw-x86/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_FLAGS": "-m32",
+        "CMAKE_CXX_FLAGS": "-m32",
+        "CMAKE_EXE_LINKER_FLAGS": "-static-libgcc -static-libstdc++ -mwindows"
+      }
+    },
+    {
+      "name": "mingw-x64-debug",
+      "displayName": "MinGW x64 Debug",
+      "description": "Debug build using MinGW 64-bit",
+      "inherits": "base-mingw",
+      "binaryDir": "${sourceDir}/build/mingw-x64/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_FLAGS": "-m64",
+        "CMAKE_CXX_FLAGS": "-m64"
+      }
+    },
+    {
+      "name": "mingw-x64-release",
+      "displayName": "MinGW x64 Release",
+      "description": "Release build using MinGW 64-bit",
+      "inherits": "base-mingw",
+      "binaryDir": "${sourceDir}/build/mingw-x64/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_FLAGS": "-m64",
+        "CMAKE_CXX_FLAGS": "-m64",
+        "CMAKE_EXE_LINKER_FLAGS": "-static-libgcc -static-libstdc++ -mwindows"
+      }
+    },
+    {
+      "name": "clang-mingw-x86-debug",
+      "displayName": "Clang+MinGW x86 Debug",
+      "description": "Debug build using Clang with MinGW toolchain 32-bit",
+      "inherits": "base-clang-mingw",
+      "binaryDir": "${sourceDir}/build/clang-mingw-x86/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS": "-m32 --target=i686-w64-mingw32",
+        "CMAKE_CXX_FLAGS": "-m32 --target=i686-w64-mingw32"
+      }
+    },
+    {
+      "name": "clang-mingw-x86-release",
+      "displayName": "Clang+MinGW x86 Release",
+      "description": "Release build using Clang with MinGW toolchain 32-bit",
+      "inherits": "base-clang-mingw",
+      "binaryDir": "${sourceDir}/build/clang-mingw-x86/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS": "-m32 --target=i686-w64-mingw32",
+        "CMAKE_CXX_FLAGS": "-m32 --target=i686-w64-mingw32",
+        "CMAKE_EXE_LINKER_FLAGS": "-static-libgcc -static-libstdc++ -mwindows"
+      }
+    },
+    {
+      "name": "clang-mingw-x64-debug",
+      "displayName": "Clang+MinGW x64 Debug",
+      "description": "Debug build using Clang with MinGW toolchain 64-bit",
+      "inherits": "base-clang-mingw",
+      "binaryDir": "${sourceDir}/build/clang-mingw-x64/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS": "-m64 --target=x86_64-w64-mingw32",
+        "CMAKE_CXX_FLAGS": "-m64 --target=x86_64-w64-mingw32"
+      }
+    },
+    {
+      "name": "clang-mingw-x64-release",
+      "displayName": "Clang+MinGW x64 Release",
+      "description": "Release build using Clang with MinGW toolchain 64-bit",
+      "inherits": "base-clang-mingw",
+      "binaryDir": "${sourceDir}/build/clang-mingw-x64/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS": "-m64 --target=x86_64-w64-mingw32",
+        "CMAKE_CXX_FLAGS": "-m64 --target=x86_64-w64-mingw32",
+        "CMAKE_EXE_LINKER_FLAGS": "-static-libgcc -static-libstdc++ -mwindows"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "mingw-x86-debug",
+      "configurePreset": "mingw-x86-debug"
+    },
+    {
+      "name": "mingw-x86-release",
+      "configurePreset": "mingw-x86-release"
+    },
+    {
+      "name": "mingw-x64-debug",
+      "configurePreset": "mingw-x64-debug"
+    },
+    {
+      "name": "mingw-x64-release",
+      "configurePreset": "mingw-x64-release"
+    },
+    {
+      "name": "clang-mingw-x86-debug",
+      "configurePreset": "clang-mingw-x86-debug"
+    },
+    {
+      "name": "clang-mingw-x86-release",
+      "configurePreset": "clang-mingw-x86-release"
+    },
+    {
+      "name": "clang-mingw-x64-debug",
+      "configurePreset": "clang-mingw-x64-debug"
+    },
+    {
+      "name": "clang-mingw-x64-release",
+      "configurePreset": "clang-mingw-x64-release"
+    }
+  ]
+}
